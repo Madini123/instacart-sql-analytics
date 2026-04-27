@@ -6,13 +6,12 @@ import time
 DB_PARAMS = {
     "dbname": "postgres",
     "user": "postgres",
-    "password": "YOUR_PASSWORD_HERE", # Replaced before GitHub push
+    "password": "YOUR_PASSWORD_HERE", 
     "host": "localhost",
     "port": "5432"
 }
 
-# The files MUST be imported in this order due to Foreign Key constraints.
-# (Dimension tables first, then Fact tables)
+
 FILES_TO_IMPORT = [
     ("aisles.csv", "aisles"),
     ("departments.csv", "departments"),
@@ -54,9 +53,9 @@ def run_import():
                 print(f"[*] Loading data into '{table_name}' from {filename}...")
                 start_time = time.time()
                 
-                # Using COPY is orders of magnitude faster than INSERT
+                
                 with open(filepath, 'r', encoding='utf-8') as f:
-                    # skip header in CSV
+                    
                     next(f)
                     cur.copy_expert(f"COPY {table_name} FROM STDIN WITH CSV", f)
                 
